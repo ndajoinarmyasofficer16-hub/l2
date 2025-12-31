@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff8fb1;
+  --gold:#e6c07b;
+  --cream:#fffaf3;
+  --dark:#4a2c3a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#fff7fb,#fdf7ff);
+  color:var(--dark);
+  overflow:hidden;
+}
+
+/* ===== FIREWORK CANVAS ===== */
+#fireworks{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart{
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:var(--pink);
+  transform:rotate(45deg);
+  opacity:.18;
+  animation:float 12s infinite linear;
+}
+.heart:before,.heart:after{
+  content:'';
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:var(--pink);
+  border-radius:50%;
+}
+.heart:before{top:-9px;}
+.heart:after{left:-9px;}
+
+@keyframes float{
+  from{transform:translateY(110vh) rotate(45deg);}
+  to{transform:translateY(-120vh) rotate(45deg);}
+}
+
+/* ===== BOOK ===== */
+#book{
+  position:relative;
+  width:100%;
+  height:100vh;
+  z-index:1;
+}
+
+/* ===== ANCIENT PAGE ===== */
+.page{
+  position:absolute;
+  inset:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+
+  border-radius:28px;
+  border:6px solid transparent;
+  background:
+    linear-gradient(135deg,#fffaf3,#fff1f7) padding-box,
+    linear-gradient(135deg,#c9a14a,#f3d98b,#b8903c,#f3d98b,#c9a14a) border-box;
+
+  box-shadow:
+    inset 0 0 25px rgba(201,161,74,.35),
+    0 20px 50px rgba(0,0,0,.25);
+
+  opacity:0;
+  transform:translateX(100%);
+  transition:1s ease;
+}
+
+/* inner stitched border */
+.page::before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border-radius:20px;
+  border:2px dashed rgba(180,140,60,.35);
+  pointer-events:none;
+}
+
+/* corner antique mark */
+.page::after{
+  content:"❦";
+  position:absolute;
+  bottom:18px;
+  right:25px;
+  font-size:26px;
+  color:#b8903c;
+  opacity:.6;
+  font-family:'Playfair Display',serif;
+}
+
+.page.active{opacity:1;transform:translateX(0);}
+.page.previous{transform:translateX(-100%);}
+
+/* ===== TEXT ===== */
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:38px;
+  margin-bottom:15px;
+}
+
+.hand{
+  font-family:'Dancing Script',cursive;
+  font-size:26px;
+  color:#7b3f55;
+  line-height:1.8;
+}
+
+/* ===== MEDIA ===== */
+.photo{
+  width:280px;
+  border-radius:22px;
+  margin:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  cursor:pointer;
+  transition:.4s;
+}
+.photo:hover{transform:scale(1.08);}
+
+video{
+  width:320px;
+  border-radius:20px;
+  margin:20px 0;
+  box-shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+/* ===== BUTTON ===== */
+button{
+  margin-top:28px;
+  padding:14px 42px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(135deg,var(--pink),var(--gold));
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 14px 35px rgba(0,0,0,.25);
+}
+
+/* ===== PROGRESS ===== */
+#progress{
+  position:fixed;
+  bottom:22px;
+  width:100%;
+  text-align:center;
+  z-index:2;
+}
+.dot{
+  width:12px;
+  height:12px;
+  display:inline-block;
+  background:#e9cfd8;
+  border-radius:50%;
+  margin:0 6px;
+}
+.dot.active{background:var(--pink);}
+
+/* ===== POPUP ===== */
+#popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:99;
+}
+#popup img{
+  max-width:85%;
+  border-radius:20px;
+}
+
+/* ===== ALBUM ===== */
+.album{perspective:1600px;}
+.book-album{
+  width:320px;
+  height:420px;
+  position:relative;
+}
+.album-page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  transform-origin:left;
+  transition:transform 1s ease;
+  overflow:hidden;
+}
+.album-page img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.album-page.flipped{transform:rotateY(-180deg);}
+.controls{margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="heart" style="left:10%"></div>
+<div class="heart" style="left:50%;animation-duration:15s"></div>
+<div class="heart" style="left:80%;animation-duration:18s"></div>
+
+<audio id="bgm" src="song1.mp3"></audio>
+
+<div id="book">
+
+<!-- PAGE 1 -->
+<section class="page active">
+<h1>Hey My Beautiful ❤️</h1>
+<p class="hand">This is not just a website… it’s my heart written in time ✨</p>
+<img src="bea.jpg" class="photo" onclick="openPopup(this.src)">
+<button onclick="startExperience()">Start Our New Year 💖</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+<h1>✨ Happy New Year My Love ✨</h1>
+<p class="hand">
+Naya saal ho ya purana,<br>
+mera pyaar tumhare liye hamesha wahi rahega ❤️
+</p>
+<button onclick="next()">Next 🌸</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+<h1>Our Memories 📸</h1>
+<img src="mnbv.jpg" class="photo" onclick="openPopup(this.src)">
+<p class="hand">Har tasveer ek kahani hai… aur har kahani mein tum 💕</p>
+<button onclick="next()">Next 💖</button>
+</section>
+
+<!-- PAGE 4 VIDEO -->
+<section class="page">
+<h1>Her Cute Harkatein 💖</h1>
+<video controls>
+<source src="rashuvv.mp4" type="video/mp4">
+</video>
+<p class="hand">
+Tum gussa karti ho toh bhi pyaari lagti ho,<br>
+tumhari har harkat se mujhe aur pyaar ho jaata hai 💫
+</p>
+<button onclick="next()">Next 🌷</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+<h1>Thank You For Being With Me ❤️</h1>
+<p class="hand">
+Tum meri aadat ho…<br>
+aur meri sabse khoobsurat kahani 💞
+</p>
+<button onclick="next()">Open Album 📖</button>
+</section>
+
+<!-- PAGE 6 ALBUM -->
+<section class="page">
+<h1>Our Photo Album 💖</h1>
+<div class="album">
+<div class="book-album" id="album"></div>
+<div class="controls">
+<button onclick="prevAlbum()">⬅</button>
+<button onclick="nextAlbum()">➡</button>
+</div>
+</div>
+</section>
+
+</div>
+
+<div id="progress">
+<span class="dot active"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</div>
+
+<div id="popup" onclick="closePopup()">
+<img id="popupImg">
+</div>
+
+<script>
+let current=0;
+const pages=document.querySelectorAll('.page');
+const dots=document.querySelectorAll('.dot');
+
+function next(){
+  pages[current].classList.remove('active');
+  pages[current].classList.add('previous');
+  dots[current].classList.remove('active');
+  current++;
+  pages[current].classList.add('active');
+  dots[current].classList.add('active');
+}
+
+function startExperience(){
+  bgm.play();
+  startFireworks();
+  next();
+}
+
+function openPopup(src){
+  popup.style.display='flex';
+  popupImg.src=src;
+}
+function closePopup(){popup.style.display='none';}
+
+
+/* ALBUM */
+const albumPhotos=["kjbdf.png","rash4.jpg","rash3.jpg","kesh.jpg","rash6.jpg","rash7.jpg","rash9.jpg"];
+const album=document.getElementById("album");
+let albumIndex=0;
+
+albumPhotos.forEach((src,i)=>{
+  const d=document.createElement("div");
+  d.className="album-page";
+  d.style.zIndex=albumPhotos.length-i;
+  d.innerHTML=`<img src="${src}" onclick="openPopup('${src}')">`;
+  album.appendChild(d);
+});
+
+function nextAlbum(){
+  const p=document.querySelectorAll(".album-page");
+  if(albumIndex<p.length){p[albumIndex].classList.add("flipped");albumIndex++;}
+}
+function prevAlbum(){
+  const p=document.querySelectorAll(".album-page");
+  if(albumIndex>0){albumIndex--;p[albumIndex].classList.remove("flipped");}
+}
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;canvas.height=innerHeight;
+let fireworks=[];
+
+function startFireworks(){
+  setInterval(()=>fireworks.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height/2,
+    r:0,
+    c:`hsl(${Math.random()*360},80%,70%)`
+  }),600);
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  fireworks.forEach((f,i)=>{
+    ctx.beginPath();
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    ctx.fillStyle=f.c;
+    ctx.fill();
+    f.r+=2;
+    if(f.r>60)fireworks.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
